@@ -47,9 +47,13 @@ Open the live demo above to evaluate the interface directly. The repository rema
 
 EduAI is an information-retrieval and summarization project. Users should verify important policy, legal, eligibility, and regulatory decisions against the relevant official source documents.
 
+## Demo authentication note
+
+Authentication in this demo is simulated entirely in the browser. There are no built-in accounts: use **Register** to create a local demo account, which is stored only in your own browser (`localStorage`). Do not enter a real password, and do not reuse this pattern for production data — a real deployment needs server-side authentication.
+
 ## License
 
-See the repository license for usage terms.
+MIT — see `LICENSE`.
 
 ## Author
 

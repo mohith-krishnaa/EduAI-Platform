@@ -1739,11 +1739,12 @@ now                        </button>
         // Efficient App State Management
         const AppState = {
             database: {
-                users: [
-                    { email: 'user@education.gov.in', password: 'User@123', role: 'Official', department: 'Higher Education Department', firstName: 'Regular', lastName: 'User' },
-                    { email: 'director@ugc.gov.in', password: 'Director@123', role: 'Director', department: 'University Grants Commission', firstName: 'UGC', lastName: 'Director' },
-                    { email: 'chairman@aicte.gov.in', password: 'Chairman@123', role: 'Chairman', department: 'AICTE', firstName: 'AICTE', lastName: 'Chairman' }
-                ]
+                // DEMO ONLY: authentication is simulated entirely in the browser.
+                // There are intentionally no built-in accounts or hardcoded
+                // credentials - visitors register a local demo account, which is
+                // stored only in their own browser (localStorage). Never enter a
+                // real password here, and never reuse this pattern for real data.
+                users: []
             },
             currentSession: null,
             sessionTimer: null,
@@ -1861,6 +1862,7 @@ now                        </button>
                 if (errorElement) errorElement.remove();
             },
             
+            // DEMO ONLY: simulated session token for the browser demo - not a real JWT.
             createJWT(user) {
                 const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
                 const payload = btoa(JSON.stringify({
@@ -1974,9 +1976,7 @@ now                        </button>
                 
                 AppState.database.users.push(userData);
                 
-                const registeredUsers = AppState.database.users.filter(u => 
-                    !['user@education.gov.in', 'director@ugc.gov.in', 'chairman@aicte.gov.in'].includes(u.email)
-                );
+                const registeredUsers = [...AppState.database.users];
                 localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
                 
                 return true;
